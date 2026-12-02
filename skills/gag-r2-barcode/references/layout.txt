@@ -1,0 +1,54 @@
+<style>
+#gag-r2-equipment{container-type:inline-size;background:#fff;color:#131528;font:15px/1.45 Inter,"Segoe UI",Arial,sans-serif;border:1px solid #d9dbea;overflow:hidden;color-scheme:light;text-align:left}
+#gag-r2-equipment *{box-sizing:border-box}
+#gag-r2-equipment :is(h1,h2,h3,p){margin:0;color:inherit}
+#gag-r2-equipment .mast{margin:0 5%;padding:24px 0 19px;border-bottom:2px solid #0000ff;display:flex;justify-content:space-between;align-items:center;gap:16px}
+#gag-r2-equipment .mast img{width:95px;height:auto;display:block}
+#gag-r2-equipment .mast span,#gag-r2-equipment .axis{font-size:12px;font-weight:650;letter-spacing:.09em;text-transform:uppercase}
+#gag-r2-equipment .mast span{color:#151587;text-align:right}
+#gag-r2-equipment .subject{padding:22px 5% 21px}
+#gag-r2-equipment h1{font-size:clamp(27px,5.1cqw,46px);font-weight:620;line-height:1.12;letter-spacing:-.05em}
+#gag-r2-equipment .ids{margin-top:9px;display:flex;gap:6px 24px;flex-wrap:wrap;color:#47495c;font-size:14px}
+#gag-r2-equipment .defs{display:grid;grid-template-columns:1fr 1fr;background:#0000ff;color:white;padding:20px 5% 22px}
+#gag-r2-equipment .level:first-child{padding-right:22px}
+#gag-r2-equipment .level+.level{border-left:1px solid #7676ff;padding-left:24px}
+#gag-r2-equipment .axis{color:#e3e6ff}
+#gag-r2-equipment .code{font:560 clamp(58px,10cqw,82px)/1 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:-.08em;margin:5px 0 3px}
+#gag-r2-equipment h2{font-size:clamp(19px,3.4cqw,29px);font-weight:600;line-height:1.1;letter-spacing:-.035em}
+#gag-r2-equipment .desc{font-size:15px;line-height:1.4;margin-top:10px;max-width:42ch}
+#gag-r2-equipment .context{padding:22px 5% 16px}
+#gag-r2-equipment .context h2{font-size:21px;margin-bottom:9px}
+#gag-r2-equipment .finding{display:grid;grid-template-columns:114px 1fr;gap:14px;border-bottom:1px solid #dcddeb;padding:10px 0}
+#gag-r2-equipment .finding strong{font-weight:630;color:#13136a}
+#gag-r2-equipment details{margin:13px 0 0}
+#gag-r2-equipment summary{width:fit-content;font-weight:600;color:#191982;cursor:pointer}
+#gag-r2-equipment .spec{margin:4px 0 0;color:#424455;font-size:14px}
+#gag-r2-equipment footer{padding:12px 5% 16px;background:#f3f4fa;color:#414459;font-size:12px;line-height:1.55}
+#gag-r2-equipment footer a{color:#191982;text-decoration:underline}
+@container(max-width:510px){#gag-r2-equipment .defs{grid-template-columns:1fr;gap:17px}#gag-r2-equipment .level:first-child{padding:0}#gag-r2-equipment .level+.level{border:0;border-top:1px solid #7676ff;padding:14px 0 0}#gag-r2-equipment .finding{grid-template-columns:1fr;gap:4px}#gag-r2-equipment .mast img{width:75px}#gag-r2-equipment .code{font-size:52px}}
+</style>
+<article id="gag-r2-equipment" lang="en" aria-label="GAG equipment classification, asset {{barcode}}">
+  <header class="mast"><img src="data:image/png;base64,{{logo}}" alt="GAG"><span>R2 equipment classification</span></header>
+  <section class="subject">
+    <h1>{{model}}</h1>
+    <p class="ids"><span>Asset <b>{{barcode}}</b></span><span>SKU <b>{{sku}}</b></span><span>Test date <b>{{test_date}}</b></span></p>
+  </section>
+  <section class="defs" aria-label="R2 category definitions">
+    <div class="level"><div class="axis">Cosmetic condition</div><div class="code">{{cosmetic_code}}</div><h2>{{cosmetic_title}}</h2>
+      <p class="desc">{{cosmetic_definition}}</p>
+      <p class="desc">{{cosmetic_criteria}}</p>
+    </div>
+    <div class="level"><div class="axis">Product functionality</div><div class="code">{{functional_code}}</div><h2>{{functional_title}}</h2>
+      <p class="desc">{{functional_definition}}</p>
+      <p class="desc">{{functional_criteria}}</p>
+    </div>
+  </section>
+  <section class="context" aria-label="Assessment of this unit">
+    <h2>Basis for this assessment</h2>
+    <div class="finding"><strong>{{cosmetic_code}} · {{cosmetic_area}}</strong><span>{{cosmetic_evidence}}</span></div>
+    <div class="finding"><strong>{{functional_code}} · Hardware</strong><span>{{functional_evidence}}</span></div>
+    <details><summary>Recorded configuration</summary><p class="spec">{{configuration}}</p></details>
+  </section>
+  <footer>Equipment data provided by <strong>Renew IT</strong> · {{source_detail}} {{sku}}<br>
+    Category references: SERI’s <a href="https://www.exittechnologies.com/wp-content/uploads/2021/10/R2-Equipment-Categorization-REC-v1.0.pdf" target="_blank" rel="noopener">R2 Equipment Categorization (REC), v1.0</a> and <a href="https://sustainableelectronics.org/wp-content/uploads/Intro-Espanol-R2-2025.pdf#page=26" target="_blank" rel="noopener">category overview, slide 26</a>.</footer>
+</article>
